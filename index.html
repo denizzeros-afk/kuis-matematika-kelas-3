@@ -253,21 +253,20 @@
           <p>${escapeHTML(item.description)}</p>
           <div class="card-bottom">
             <span class="meta">${completed ? "✅ Dikunjungi" : "⭐ ".repeat(Math.max(1, Math.min(5, item.stars || 1)))} · ${escapeHTML(item.level || "Semua level")}</span>
-            <button class="go" type="button">${completed ? "Ulangi ↻" : "Mulai →"}</button>
+            <a class="go" href="${escapeHTML(item.href || "#")}" aria-label="Buka materi ${escapeHTML(item.title)}">${completed ? "Ulangi ↻" : "Mulai →"}</a>
           </div>`;
-        card.querySelector(".go").addEventListener("click", () => {
+        card.querySelector(".go").addEventListener("click", (event) => {
           if (!item.href || item.href === "#") {
+            event.preventDefault();
             showToast("Materi ini segera hadir! 🌱");
             return;
           }
-          // Count the first visit to a lesson and award its welcome stars.
+          // Native anchor navigation avoids JavaScript redirect issues.
           if (!state.visited.includes(item.id)) {
             state.visited.push(item.id);
             state.stars += Number(item.stars) || 1;
             saveState();
-            renderLessons();
           }
-          window.location.href = item.href;
         });
         grid.appendChild(card);
       });
