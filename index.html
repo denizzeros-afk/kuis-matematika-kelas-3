@@ -202,7 +202,7 @@
     const searchInput = document.getElementById("searchInput");
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
       updateStats();
     }
     function updateStats() {
@@ -252,7 +252,7 @@
           <h3>${escapeHTML(item.title)}</h3>
           <p>${escapeHTML(item.description)}</p>
           <div class="card-bottom">
-            <span class="meta">${completed ? "✅ Selesai" : "⭐ ".repeat(Math.max(1, Math.min(5, item.stars || 1)))} · ${escapeHTML(item.level || "Semua level")}</span>
+            <span class="meta">${completed ? "✅ Dikunjungi" : "⭐ ".repeat(Math.max(1, Math.min(5, item.stars || 1)))} · ${escapeHTML(item.level || "Semua level")}</span>
             <button class="go" type="button">${completed ? "Ulangi ↻" : "Mulai →"}</button>
           </div>`;
         card.querySelector(".go").addEventListener("click", () => {
@@ -262,7 +262,7 @@
           }
           // Count the first visit to a lesson and award its welcome stars.
           if (!state.visited.includes(item.id)) {
-            state.done.push(item.id);
+            state.visited.push(item.id);
             state.stars += Number(item.stars) || 1;
             saveState();
             renderLessons();
